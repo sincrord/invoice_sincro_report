@@ -124,7 +124,7 @@
 
                             <tbody>
                                 <t t-set="partida" t-value="0"/>
-                                <t t-foreach="o.invoice_line_ids" t-as="l">
+                                <t t-foreach="o.invoice_line_ids.sorted(key=lambda l: (l.sequence, l.id))" t-as="l">
 
                                     <tr t-att-class="'bg-200 font-weight-bold o_line_section' if l.display_type == 'line_section' else 'font-italic o_line_note' if l.display_type == 'line_note' else ''">
 
@@ -253,12 +253,12 @@
                     <br/>
 
                     <t t-if="o.estado_factura == 'factura_correcta'">
-                        <div name="cadenas" class="row" style="display: flex; align-items: flex-start; margin-bottom:0px;padding-bottom:0px;">
-                            <div class="col-3" style="break-inside: avoid;">
-                                <img t-if="o.qrcode_image" t-att-src="image_data_uri(o.qrcode_image)" style="max-height:160px;max-width: 160px;padding-left:10px;padding-bottom:0px;margin-bottom:0px;"/>
+                        <div name="cadenas" class="sincro_fiscal_block" style="display:table;width:100%;table-layout:fixed;page-break-inside:avoid !important;break-inside:avoid-page;clear:both;margin:0;padding:0;">
+                            <div class="sincro_fiscal_qr" style="display:table-cell;float:none;width:25%;vertical-align:top;page-break-inside:avoid;padding:0 8px 0 0;">
+                                <img t-if="o.qrcode_image" t-att-src="image_data_uri(o.qrcode_image)" style="display:block;width:150px;height:150px;max-width:100%;margin:0;padding:0;page-break-inside:avoid;"/>
                             </div>
 
-                            <div class="col-9" style="font-size:8px;break-inside: avoid;">
+                            <div class="sincro_fiscal_text" style="display:table-cell;float:none;width:75%;vertical-align:top;font-size:8px;word-wrap:break-word;page-break-inside:avoid;">
                             <!--CADENA ORIGINAL>  -->
 
                                 <span style="text-align:left;">FOLIO FISCAL:<strong><span t-field="o.folio_fiscal"/></strong></span>
